@@ -303,6 +303,18 @@ export function CandlerTour() {
     };
   }, [phase, stepIndex, handleStart, handleNext, handleBack, handleSkip, handleDone]);
 
+  // Scroll the appearance panel into view if the user had scrolled away before
+  // the tour fired. On standard first-load it is already visible, so this is
+  // usually a no-op. Only runs on step entry. Must be before the early return.
+  useEffect(() => {
+    if (phase !== "step" || currentStep?.id !== "appearance") return;
+    const el = document.querySelector(".appearance-panel");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [phase, currentStep?.id]);
+
   if (!mounted || phase === "hidden") return null;
 
   const spotlightStyle: React.CSSProperties | undefined = rect
@@ -314,18 +326,6 @@ export function CandlerTour() {
         height: rect.height + 10,
       }
     : undefined;
-
-  // Scroll the appearance panel into view if the user had scrolled away before
-  // the tour fired. On standard first-load it is already visible, so this is
-  // usually a no-op. Only runs on step entry.
-  useEffect(() => {
-    if (phase !== "step" || currentStep?.id !== "appearance") return;
-    const el = document.querySelector(".appearance-panel");
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    if (r.top >= 0 && r.bottom <= window.innerHeight) return;
-    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [phase, currentStep?.id]);
 
   const computedCardStyle = cardStyle(
     rect,

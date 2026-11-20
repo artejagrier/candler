@@ -65,6 +65,7 @@ export function AddSecretDialog({
 
   useEffect(() => {
     if (!open) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- dialog open reset; all state changes are synchronous and intentional
     setSecretType("api_key");
     setLabel("");
     setKeyName("");

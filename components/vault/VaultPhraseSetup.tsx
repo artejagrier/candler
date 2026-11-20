@@ -55,7 +55,9 @@ export function VaultPhraseSetup({
   const notified = useRef(initialConfigured);
   const onProtectedRef = useRef(onProtected);
   const onStatusRef = useRef(onStatus);
+  // eslint-disable-next-line react-hooks/refs -- stable callback refs; only read inside effects/handlers, never during render
   onProtectedRef.current = onProtected;
+  // eslint-disable-next-line react-hooks/refs -- stable callback refs; only read inside effects/handlers, never during render
   onStatusRef.current = onStatus;
 
   function publish(next: VaultPhraseSetupStatus) {
@@ -73,6 +75,7 @@ export function VaultPhraseSetup({
 
   useEffect(() => {
     if (initialConfigured) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- initialise "existing" state on mount; one-shot effect with no cascading
       publish("existing");
       return;
     }
@@ -84,6 +87,7 @@ export function VaultPhraseSetup({
     return () => {
       cancelled = true;
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- publish is a stable render-time function; adding it would retrigger on every render
   }, [initialConfigured]);
 
   const canSubmit = confirmVaultRecoveryPhrases(phrase, confirm) && !busy;

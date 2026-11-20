@@ -10,15 +10,15 @@ export function ignoreLabel(reason: string) {
   return reason;
 }
 
-export function systemJunkReason(_relativePath: string): string | null {
+export function systemJunkReason(_: string): string | null {
   return null;
 }
 
-export function smartIgnoreReason(_relativePath: string): string | null {
+export function smartIgnoreReason(_: string): string | null {
   return null;
 }
 
-export function isSmartIgnored(_relativePath: string) {
+export function isSmartIgnored(_: string) {
   return false;
 }
 

@@ -89,6 +89,7 @@ export function VaultUnlockProvider({ children }: { children: ReactNode }) {
   }, [applyStatus, refresh]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initialises vault unlock status from server on mount; intentional setState via refresh
     void refresh();
   }, [refresh]);
 
@@ -116,6 +117,7 @@ export function VaultUnlockProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (status?.unlocked && remainingMs <= 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- expiry detection; must update locked state when timer runs out
       setStatus((current) => current ? { ...current, unlocked: false, expiresAt: null, remainingSeconds: 0 } : current);
     }
   }, [remainingMs, status?.unlocked]);

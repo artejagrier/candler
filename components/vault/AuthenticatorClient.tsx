@@ -79,6 +79,7 @@ export function AuthenticatorClient({ entries, recoveryPhraseConfigured = false 
     setRevealedSeed("");
     setRevealing(null);
   });
+  // eslint-disable-next-line react-hooks/refs -- stable callback ref; only read in effects/handlers, never during render
   hideSeed.current = () => {
     setRevealedSeed("");
     setRevealing(null);

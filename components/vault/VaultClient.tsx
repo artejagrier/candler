@@ -142,6 +142,7 @@ export function VaultClient({
   }, [revealed]);
 
   const hideRevealed = useRef(() => setRevealed({}));
+  // eslint-disable-next-line react-hooks/refs -- stable callback ref; only read in effects/handlers, never during render
   hideRevealed.current = () => setRevealed({});
   useHideSecretsOnVaultLock(() => hideRevealed.current(), revealed);
 
