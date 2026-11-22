@@ -5,10 +5,10 @@ export const VAULT_UNLOCK_COOKIE = "candler_vault_unlock";
 export { VAULT_UNLOCK_TTL_SECONDS };
 
 function hmacKey(): Buffer {
-  const encoded = process.env.CANDLER_ENCRYPTION_KEY_V1;
-  if (!encoded) throw new Error("Server encryption is not configured.");
+  const encoded = process.env.CANDLER_VAULT_UNLOCK_HMAC_KEY;
+  if (!encoded) throw new Error("Vault unlock signing key is not configured.");
   const key = Buffer.from(encoded, "base64");
-  if (key.length !== 32) throw new Error("CANDLER_ENCRYPTION_KEY_V1 must decode to 32 bytes.");
+  if (key.length !== 32) throw new Error("CANDLER_VAULT_UNLOCK_HMAC_KEY must decode to 32 bytes.");
   return key;
 }
 

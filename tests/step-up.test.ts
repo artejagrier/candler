@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createStepUpToken, verifyStepUpToken } from "../lib/security/step-up";
 
+process.env.CANDLER_STEP_UP_HMAC_KEY = Buffer.alloc(32, 13).toString("base64");
+
 const key = Buffer.alloc(32, 9);
 const userId = "123e4567-e89b-12d3-a456-426614174000";
 

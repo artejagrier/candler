@@ -24,6 +24,7 @@ import {
 } from "../lib/vault/unlock-timer";
 
 process.env.CANDLER_ENCRYPTION_KEY_V1 = Buffer.alloc(32, 9).toString("base64");
+process.env.CANDLER_VAULT_UNLOCK_HMAC_KEY = Buffer.alloc(32, 11).toString("base64");
 
 const passphrase = "What's Your Favorite Scary Movie Sydney?";
 const phraseUi = readFileSync(new URL("../components/vault/VaultPhraseDialogs.tsx", import.meta.url), "utf8");

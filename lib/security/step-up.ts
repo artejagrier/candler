@@ -4,10 +4,10 @@ export const STEP_UP_COOKIE = "candler_stepup";
 export const STEP_UP_TTL_SECONDS = 15 * 60;
 
 function hmacKey(): Buffer {
-  const encoded = process.env.CANDLER_ENCRYPTION_KEY_V1;
-  if (!encoded) throw new Error("Server encryption is not configured.");
+  const encoded = process.env.CANDLER_STEP_UP_HMAC_KEY;
+  if (!encoded) throw new Error("Step-up signing key is not configured.");
   const key = Buffer.from(encoded, "base64");
-  if (key.length !== 32) throw new Error("CANDLER_ENCRYPTION_KEY_V1 must decode to 32 bytes.");
+  if (key.length !== 32) throw new Error("CANDLER_STEP_UP_HMAC_KEY must decode to 32 bytes.");
   return key;
 }
 
@@ -15,7 +15,7 @@ export function createStepUpToken(userId: string, nowSeconds = Math.floor(Date.n
   if (!/^[0-9a-f-]{36}$/i.test(userId)) throw new Error("Invalid user id.");
   const exp = nowSeconds + ttlSeconds;
   const payload = `${userId}.${exp}`;
-  const sig = createHmac("sha256", key).update(payload).digest("hex");
+  const sig = createHmac("sha256", key).update(`step-up.${payload}`).digest("hex");
   return `${payload}.${sig}`;
 }
 
@@ -28,7 +28,7 @@ export function verifyStepUpToken(token: string | undefined, userId: string, now
   const [id, expRaw] = payload.split(".");
   const exp = Number(expRaw);
   if (id !== userId || !Number.isFinite(exp) || exp < nowSeconds) return false;
-  const expected = createHmac("sha256", key).update(payload).digest("hex");
+  const expected = createHmac("sha256", key).update(`step-up.${payload}`).digest("hex");
   const left = Buffer.from(sig, "utf8");
   const right = Buffer.from(expected, "utf8");
   return left.length === right.length && timingSafeEqual(left, right);
