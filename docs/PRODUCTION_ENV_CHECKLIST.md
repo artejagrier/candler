@@ -25,6 +25,8 @@ Legend:
 | --- | --- |
 | `SUPABASE_SECRET_KEY` | Supabase service-role key. RLS-bypassing; used only by the server admin client (invites, audit writes, Cloud mutations, webhooks). |
 | `CANDLER_ENCRYPTION_KEY_V1` | AES-256-GCM key (base64) for Vault/Authenticator/Recovery encryption at rest. Rotating this invalidates existing ciphertext — plan key versioning. |
+| `CANDLER_VAULT_UNLOCK_HMAC_KEY` | HMAC-SHA256 signing key (base64, 32 bytes) for Vault unlock session tokens. Must be independent of `CANDLER_ENCRYPTION_KEY_V1`. Generate: `openssl rand -base64 32`. |
+| `CANDLER_STEP_UP_HMAC_KEY` | HMAC-SHA256 signing key (base64, 32 bytes) for step-up authentication tokens. Must be independent of all other keys. Generate: `openssl rand -base64 32`. |
 | `R2_ENDPOINT` | Cloudflare R2 S3 API endpoint. |
 | `R2_ACCESS_KEY_ID` | R2 access key id. |
 | `R2_SECRET_ACCESS_KEY` | R2 secret access key. |
