@@ -1,9 +1,9 @@
 # CANDLER.DEV — PRODUCTION READINESS AUDIT
 
-**Audit Date:** 2026-12-16  
+**Audit Date:** 2026-12-30 (re-audited; original: 2026-12-16)  
 **Auditors:** Arteja Grier (Engineering)  
 **Scope:** Full codebase, infrastructure wiring, security, functionality  
-**Status:** CONDITIONAL PASS — code-level blockers resolved; two manual verification steps outstanding
+**Status:** CONDITIONAL PASS — all code-level checks pass; 4 manual owner actions required before production
 
 ---
 
@@ -20,7 +20,7 @@ The application is architecturally sound. Security is well-designed. The primary
 | Property | Value |
 |---|---|
 | Branch | main |
-| Local commits ahead of remote | 2 (unpushed security fixes) |
+| Local commits ahead of remote | 3 (unpushed security fixes — push required) |
 | Uncommitted changes | None |
 | Node.js version | 24.16.0 |
 | Framework | Next.js 16.4.6 (App Router) |

@@ -1,6 +1,6 @@
 # CANDLER.DEV — TEST RESULTS
 
-**Audit Date:** 2026-12-16  
+**Audit Date:** 2026-12-30 (re-verified; original: 2026-12-16)  
 **Runner:** `tsx --test tests/*.test.ts`  
 **Result:** 306/306 PASS, 0 FAIL
 
@@ -16,8 +16,10 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms ~5200ms
+ℹ duration_ms ~5803ms
 ```
+
+**Re-verified 2026-12-30:** Same 306/306 result. No regressions since previous audit (2026-12-16). No test files added or removed.
 
 ---
 
